@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>ANR JCJC STAGE | Academic Website</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: #fcfcfc;
+    color: #333;
+    line-height: 1.7;
+}
+
+a{
+    color: #8250c8; %#315b80;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #5B5091; #172f49;
+    text-decoration: underline;
+}
+
+p.bullet {
+    position: relative;
+    padding-left: 18px;
+}
+
+p.bullet::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: black;#8499b5;
+    font-size: 12px;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #ebebeb; #f7f8fa;
+    padding: 45px 30px;
+    text-align: center;
+    border-right: 1px solid #e8e8e8;
+}
+
+.profile-photo {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #dce2e8;
+    border: 1.5px solid black;
+    margin-bottom: 20px;
+}
+
+.sidebar h2 {
+    font-size: 25px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.contact {
+    text-align: left;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.contact div {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact span {
+    font-size: 17px;
+    width: 22px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 280px;
+    min-height: 100vh;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 25px 20px;
+    border-bottom: 1px solid #eee;
+    background: #f0f0f0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+    padding-bottom: 5px;
+}
+
+.navbar button:hover,
+.navbar button.active {
+    color: #315b80;
+    border-bottom: 2px solid #315b80;
+}
+
+/* CONTENT */
+
+.content {
+    max-width: 950px;
+    margin: auto;
+    padding: 65px 70px;
+}
+
+.page {
+    display: none;
+    animation: fade 0.3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 23px;
+    font-weight: 500;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+    color: #315b80;
+}
+
+p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: #555;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
+
+.subtitle-page {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* Video gallery */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.video-card {
+    background-color: #f3f7fc;
+    border-radius: 10px;
+    padding: 15px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-color: #b7c8d8;
+    background: #272782;
+    color: #d6d6e5;
+}
+
+.video-card:hover p {
+    color: #d6d6e5;
+}
+
+.video-card:hover h3 {
+    color: #ADD8E6;
+}
+
+
+.video-card h3 {
+    margin-top: 5px;
+    font-size: 1.1rem;
+}
+
+.video-card p {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+
+/* Lecteur YouTube responsive */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #000;
+    cursor: pointer;
+}
+
+/* Miniature et iframe */
+
+.video-container img,
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-thumbnail {
+    object-fit: cover;
+}
+
+/* Bouton Play */
+
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 0, 0, 0.9);
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.video-play:hover {
+    background: #cc0000;
+}
+
+
+/* TOC */
+.table-of-contents {
+    background: #f7f7f7;
+    padding: 20px 25px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+}
+
+.table-of-contents h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.table-of-contents ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.table-of-contents li {
+    margin: 8px 0;
+}
+
+.table-of-contents a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.table-of-contents a:hover {
+    text-decoration: underline;
+}
+
+/* TABLEAU */
+/* Conteneur du tableau */ 
+.teaching-table-container { width: 100%; overflow-x: auto; margin: 20px 0; } 
+/* Tableau */ 
+.teaching-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: center; color: #333; } 
+/* Cellules */ 
+.teaching-table th, .teaching-table td { padding: 10px 12px; border-bottom: 1px solid #ddd; } 
+/* En-tête */ 
+.teaching-table thead th { background-color: #f3f4f6; font-weight: 600; border-bottom: 2px solid #bbb; } 
+/* Catégories */ 
+.teaching-table .category { background-color: #dce8f5; color: #23466b; font-weight: 600; text-align: left; padding: 11px 15px; border-top: 2px solid #fff; } 
+/* Survol des lignes */ 
+.teaching-table tbody tr:not(.category-row):hover { background-color: #f7f9fc; } 
+/* Alignement des intitulés de cours */ 
+.teaching-table td:nth-child(2) { text-align: left; } 
+/* Affichage des heures */ 
+.teaching-table .hours { white-space: nowrap; } 
+/* Années */ 
+.teaching-table th:first-child, .teaching-table td:first-child { white-space: nowrap; } 
+/* Adaptation mobile */ 
+@media (max-width: 700px) { .teaching-table { font-size: 0.8rem; } .teaching-table th, .teaching-table td { padding: 8px 6px; } }
+
+/* Défilement fluide */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Évite que le titre soit caché derrière un menu fixe */
+h2[id] {
+    scroll-margin-top: 90px;
+}
+
+
+/* CARDS */
+
+.card {
+    padding: 20px;
+    border: 1px solid #eee;
+    margin: 15px 0;
+    border-radius: 4px;
+    transition: 0.2s;
+    background-color: #f3f7fc;
+}
+
+.card:hover {
+    border-color: #b7c8d8;
+    background: #272782;
+    color: #d6d6e5;
+}
+
+.card:hover p {
+    color: #d6d6e5;
+}
+
+.card:hover h3 {
+    color: #ADD8E6;
+}
+
+.card .date {
+    color: #999;
+    font-size: 13px;
+}
+
+.card-image {
+    float: left;
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    margin-right: 12px; /* Espace entre l'image et le texte */
+    margin-left: -2px; /* Espace entre l'image et le texte */
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.photo-copyright {
+    font-size: 9px;
+    color: #999;
+    text-align: right;
+    margin-top: -12px;
+}
+
+@media (max-width: 600px) {
+    .card {
+        flex-direction: column;
+    }
+
+    .card-image {
+        width: 100%;
+        height: 180px;
+    }
+}
+
+
+/* BUTTONS */
+
+.download {
+    display: inline-block;
+    background: #315b80;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.download:hover {
+    background: #203d59;
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 70px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 30px;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .navbar {
+        gap: 15px;
+        position: relative;
+    }
+
+    .content {
+        padding: 35px 25px;
+    }
+
+}
+
+</style> 
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <img
+    src="https://github.com/anrstage/anrstage.github.io/blob/main/img/logo-stage-2.png?raw=true"
+    class="profile-photo"
+    alt="logo-stage-2">
+
+    <h2>ANR JCJC STAGE</h2>
+
+    <div class="subtitle">
+        ANR-26-CE33-3190-01 <br>
+        Soundscape TrAnsformations for Game Environments
+    </div>
+
+    <hr>
+
+    <div class="contact">
+
+        <div>
+            <span>📍</span>
+            Algomus, CRIStAL, Lille 
+        </div>
+
+        <div>
+            <span>✉</span>
+            <a target="_blank" href="#">
+                Email
+            </a>
+        </div>
+
+        <div>
+            <span>in</span>
+            <a target="_blank" href="https://www.linkedin.com/company/146593426">
+                LinkedIn
+            </a>
+        </div>
+
+        <div>
+            <span>◉</span>
+            <a target="_blank" href="https://github.com/anrstage">
+                GitHub
+            </a>
+        </div>
+
+    </div>
+    
+    <br>
+    <br>
+    
+    <img
+    src="https://github.com/anrstage/anrstage.github.io/blob/main/img/anr-project-funded.png?raw=true"
+    class="profile-photo"
+    style="height: auto; max-height: 60%; max-width: 60%; width: auto; object-fit: contain;"
+    alt="anr-funded">
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <button class="active" onclick="showPage('home', this)">
+        Home
+    </button>
+
+    <button onclick="showPage('news', this)">
+        News
+    </button>
+
+    <button onclick="showPage('partners', this)">
+        Partners
+    </button>
+
+    <!-- 
+    <button onclick="showPage('research', this)">
+        Research
+    </button>
+
+    <button onclick="showPage('publications', this)">
+        Publications
+    </button>
+    
+    <button onclick="showPage('communications', this)">
+        Communications
+    </button>
+
+    <button onclick="showPage('demo', this)">
+        Demo
+    </button>
+    -->
+</nav>
+
+
+<div class="content">
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <h1>👋 Welcome!</h1>
+
+    <div class="subtitle-page">
+        Academic website and research dissemination 
+    </div>
+    <hr>
+    
+      <div class="card-image">
+            <img src="https://github.com/anrstage/anrstage.github.io/blob/main/img/logo-stage-1.png?raw=true" alt="logo-stage-1">
+      </div>
+
+    <p> 
+        Hello world! 👋 — Welcome to the official webpage of the ANR Project <b>STAGE</b> (<i>Soundscape TrAnsformations for Game Environments</i>) coordinated by <a target="_blank" href="https://yteytaut.github.io">Dr. Yann Teytaut</a>. <br>
+        
+        By bringing together distant fields (ecoacoustics, HCI, virtual environments, and ludomusicology), <b>STAGE</b> aspires to develop new tools for the ecologically-informed transformation of virtual soundscapes, while raising awareness on the appreciation/preservation of natural soundscapes. 
+    </p>
+    <hr>
+    
+    <h2>About the project</h2>
+         
+      <img
+          src="https://github.com/anrstage/anrstage.github.io/blob/main/img/soundscape-illustration.png?raw=true"
+          alt="stage-illustration"
+          style="height: auto; max-height: 250px; max-width: 100%; width: auto; object-fit: contain;"> <br>
+          <div class="photo-copyright">© Nintendo (left). © S Haupert/MNHN (right)</div>
+    
+    <p>As sound plays a crucial role in enhancing immersion in virtual environments, the ANR <b>STAGE</b> project aims to propose innovative means for sound designers and game composers to create and dynamically control (virtual) soundscapes in game environments, by leveraging high-level features used to analyze (natural) soundscapes, notably features coming from ecoacoustics — the science monitoring ecological properties of natural soundscapes.</p>
+
+   <p>At the core of this research is the development of a deep learning-based transformation model capable of altering a soudscape from one state (<i>i.e.</i>, given feature values) to another, maintaining its essence while changing aspects related to the descriptive feature (<i>e.g.</i>, night vs. day, sunny vs. rainy, few vs. many birds, healthy vs. noise pollution).</p>
+
+   <p>The developed model will be linked to game environments through controllable interfaces that will allow concrete soundscape manipulation. These interfaces, and the resulting ambient sounds, will be evaluated both by sound designers and gamers, and be used to simulate and raise awareness on soundscape pollution and degradation.</p>
+
+   <p><b>STAGE</b> will, for the first time, bring together experts from immersive environments, ecoacoustics, video game sound design, audio machine learning, and creative HCI interfaces.
+      </p>
+
+    <h2>Keywords </h2>
+
+    <p>
+        Soundscapes · Ecoacoustics · Audio Transformations · Deep Learning · Game Environments · HCI · Ludomusicolgy  
+    </p>
+
+    <h2>Latest news</h2>
+    
+    <div class="card">
+        <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E22AQFW0AjCOaNZOg/feedshare-shrink_1280/B4EaCrH5XnH8AM-/0/1789577369442?e=1798675200&v=beta&t=Q84wglYl5U_B5Tn4O9u8kV1mtToMJoILBpSPztQYmy0" style="object-position: 50% center;" alt="wdmtua_vgm">
+            
+          <div class="photo-copyright">© Univ. Liège</div>
+          </div>  
+  
+        <div class="date">September 2026</div>
+        <h3>🎮 What does Video Game Music tells us about Music?</h3>
+        <p>
+            It was a great honor to introduce for the first time The ANR Soundscape TrAnsformations for Game Environments and its ambitions during the international symposium <i>"What does Video Game Music tells us about Music?"</i> at the University of Liège, which was co-organized by Fanny REBILLARD, partner of the project.  🎮🎶🎧🏞️  
+        </p>
+    </div>
+       
+      <div class="card">
+        <div class="card-image">
+            <img src="https://www.publicbooks.org/wp-content/uploads/2018/05/zelda-1000x600.jpg" style="object-position: 70% center;" alt="game_envs">
+            
+          <div class="photo-copyright">© Nintendo</div>
+          </div>   
+        
+    <div class="date">August 2026</div>
+        <h3>🚀 The ANR JCJC "STAGE" is funded! </h3>
+        <p>
+              We are more than happy to share that the project <b>STAGE</b> — <i>Soundscape TrAnsformations for Game Environments</i> — has been selected for funding by the ANR, as part of the JCJC (Young Researcher) program. 
+        </p>
+    </div>
+    
+</section>
+
+
+<!-- NEWS -->
+
+<section id="news" class="page">
+    <h1>News 🎉</h1>
+
+    <div class="subtitle-page">
+        Recent updates regarding research outcomes, conference attendance, and more
+    </div>
+
+    <hr>
+    
+    <!-- 
+    <h2>2027</h2>
+    
+    <div class="card">
+        <div class="card-image">
+            <img src="#" style="object-position: 59% center;" alt="#">
+            
+          <div class="photo-copyright">© Copyright.</div>
+          </div>  
+  
+        <div class="date">Month 20XX</div>
+        <h3>Coming soon</h3>
+        <p> 
+            Coming soon...
+        </p>
+    </div>
+    <hr>
+    -->
+    
+
+    <h2>2026</h2>
+
+      <div class="card">
+          <div class="card-image">
+              <img src="https://media.licdn.com/dms/image/v2/D4E22AQFW0AjCOaNZOg/feedshare-shrink_1280/B4EaCrH5XnH8AM-/0/1789577369442?e=1798675200&v=beta&t=Q84wglYl5U_B5Tn4O9u8kV1mtToMJoILBpSPztQYmy0" style="object-position: 50% center;" alt="wdmtua_vgm">
+            <div class="photo-copyright">© Univ. Liège</div>
+            </div>  
+    
+          <div class="date">September 2026</div>
+          <h3>🎮 What does Video Game Music tells us about Music?</h3>
+          <p>
+            It was a great honor to introduce for the first time The ANR Soundscape TrAnsformations for Game Environments and its ambitions during the international symposium <i>"What does Video Game Music tells us about Music?"</i> at the University of Liège, which was co-organized by Fanny REBILLARD, partner of the project.  🎮🎶🎧🏞️    
+          </p>
+          
+          <p>
+          Not only was it the opportunity to reflect on the thin line between "ambient music" and "soundscape" and on the actual difficulty of clearly defining what a "soundscape" is across various fields (sound design, musicology, ecoacoustics, etc.), but it also was a perfect occasion to get familiar with ludomusicoly and meet researchers passionate about video game music.
+
+          <br>
+  Many thanks to the organization team — Björn-Olav DOZO, Christophe PIRENNE, Jérémy MICHOT, Fanny BARNABE et Fanny REBILLARD — and congratulations to all of the participants! 👏
+          </p>
+      </div>
+      
+        <div class="card">
+          <div class="card-image">
+              <img src="https://www.publicbooks.org/wp-content/uploads/2018/05/zelda-1000x600.jpg" style="object-position: 70% center;" alt="game_envs">
+            <div class="photo-copyright">© Nintendo</div>
+            </div>  
+            
+          <div class="date">August 2026</div>
+          <h3>🚀 The ANR JCJC "STAGE" is funded! </h3>
+          <p>
+            We are more than happy to share that the project <b>STAGE</b> — <i>Soundscape TrAnsformations for Game Environments</i> — has been selected for funding by the ANR, as part of JCJC (Young Researcher) program.
+      </div>
+    
+</section>
+
+<!-- PARTNERS -->
+
+<section id="partners" class="page">
+
+    <h1>Partners 🤝</h1>
+
+    <div class="subtitle-page">
+        Researchers and their associated institutions involved in the <b>STAGE</b> project.
+    </div>
+    <hr>
+    
+    <h2>Researchers</h2>
+    
+      <!-- Yann -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://www.stms-lab.fr/media/uploads/STMS/evenements/yann_ircamfete.jpg" style="object-position: 50% center;" alt="yann-teytaut">
+            <div class="photo-copyright">© Y Teytaut</div>
+        </div> 
+        <h3>Dr Yann TEYTAUT <a target="_blank" href="https://yteytaut.github.io">➞ 🌐 </a></h3>
+        <p> 
+            Yann Teytaut is an Associate Professor at Univ. Lille, member of CRIStAL-Algomus team.  His research focuses on AI and audio signal processing, notably deep learning methods for sound analysis. His interests include voice processing, audio alignment, music structure, ecoacoustics and the analysis of environmental soundscapes as well as game music. As a result, Yann Teytaut is the scientific coordinator of the ANR <b>STAGE</b>.
+        </p>
+      </div>
+
+      <!-- Mathieu -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBjfD1-lsl6VAK8I85SLhv6MGlAC2N4cTb_RoLIvfLTCpiC7LUS6UxDdw&s=10" style="object-position: 50% center;" alt="mathieu-giraud">
+            
+          <div class="photo-copyright">© M Giraud</div>
+          </div>  
+  
+        <h3>Dr Mathieu GIRAUD <a target="_blank" href="https://cnrs.magiraud.org/">➞ 🌐 </a> </h3>
+        <p> 
+          Mathieu Giraud is a CNRS Research Director and head of the Algomus team since 2024 at CRIStAL. He develops computational methods for analysing, modelling, visualising and generating symbolic music, with a focus on musical structures such as melody, harmony, rhythm and form. His research explores how computational approaches can support music understanding, analysis and interaction, as well as the valorisation of musical heritage. 
+        </p>
+      </div>
+
+      <!-- Jérôme -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://cesco.mnhn.fr/sites/cesco/files/styles/umr_social_sharing/public/photos/202506/2023_Sueur_Jerome_20230504_credit_Sueur_Chloe_crop_0.jpg?itok=5RJRrsLh" style="object-position: 50% center;" alt="jerome-sueur">
+            
+          <div class="photo-copyright">© C Sueur</div>
+          </div>  
+  
+        <h3>Pr Jérôme SUEUR <a target="_blank" href="https://isyeb.mnhn.fr/fr/annuaire/jerome-sueur-2628">➞ 🌐 </a></h3>
+        <p> 
+          Jérôme Sueur is Full Professor at the MNHN, head of the EAR group, and an international reference in ecoacoustics and long-term monitoring of outdoor soundscapes. He co-scientific supervises the <i>Sonothèque</i>, a national collection of natural sounds. Beyond ecology and conservation, his reseach also establish links with music through scientific expertise in national exhibitions and collaborations with IRCAM. 
+        </p>
+      </div>
+    
+    <!-- Sylvain -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://storage.theconversation.com/3bwejuutdjs5drdt106q5obikn94" style="object-position: 50% center;" alt="sylvain-haupert">
+            
+          <div class="photo-copyright">© S Haupert</div>
+          </div>  
+  
+        <h3>Dr Sylvain HAUPERT <a target="_blank" href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://fr.linkedin.com/in/sylvain-haupert-9037a143&ved=2ahUKEwiL47Op8dqYAxVPbqQEHc74GF8QFnoECCQQAQ&usg=AOvVaw0SoNXBfIvWGHVL9pHGxDiF">➞ 🌐 </a></h3>
+        <p> 
+            Sylvain Haupert is a CNRS Research Engineer at the MNHN, member of the EAR group, with strong expertise in soundscape analysis and the characterization of their acoustical and ecological properties. He co-developed the widely used, open-source scikit-maad package (>1M installations) for the quantitative analysis of environmental audio recordings. He was awarded the 2012 Cristal Prize, the highest CNRS distinction for technical staff.
+        </p>
+      </div> 
+
+    <!-- Florent -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD-OvbsXXXk9p1TctnB9irTXzqH5380JbCW7yewNGzMQ&s=10" style="object-position: 50% center;" alt="florent-berthaut">
+            
+          <div class="photo-copyright">© F Berthaut</div>
+          </div>  
+  
+        <h3>Dr Florent BERTHAUT <a target="_blank" href="https://pro.univ-lille.fr/florent-berthaut">➞ 🌐 </a></h3>
+        <p> 
+            Florent Berthaut is an Associate Professor (MCF HDR) at CRIStAL, head of the MINT team. His research activity focuses on 3D User Interfaces in Extended Reality, and their use in a cultural context, most of the time for musical expression. In particular, he studies how 3DUIs can enrich the experience of artists and audience members by revealing existing/potential interactions in the physical space with virtual objects. 
+        </p>
+      </div>   
+ 
+    <!-- Fanny -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://pbs.twimg.com/profile_images/1616892012258525184/tTT-z_ov_400x400.jpg" style="object-position: 50% center;" alt="fanny-rebillard">
+            
+          <div class="photo-copyright">© F Rebillard</div>
+          </div>  
+  
+        <h3>MRes Fanny REBILLARD <a target="_blank" href="https://cactuceratops.wordpress.com/">➞ 🌐 </a></h3></h3>
+        <p> 
+            Fanny Rebillard is a F.N.R.S. FRESH fellow and PhD Student in Digital Archiving (Univ. Liège) and Musicology (Sorbonne Univ.). As a museum curator, she specializes in video game sound preservation. She co-edited a volume published by Brepols on game music and technology and is the co-curator of the exhibition “Video Games & Music – <i>La musique dont vous êtes le héros</i>” at the Philharmonie de Paris (2026).
+        </p>
+      </div>   
+ 
+    <h2>Research Teams</h2>
+    
+    <!-- Algomus -->
+    <div class="card">
+      <div class="card-image">
+          <img src="https://www.algomus.fr/images/wtc-07-autograph-crop.jpg" style="object-position: 50% center;" alt="algomus">
+          
+        <div class="photo-copyright">© Algomus</div>
+        </div> 
+
+      <h3>Algomus (CRIStAL)</h3>
+      <p> Algomus — Algorithmic Musicology — is a research team in Digital Humanities, notably in Music Information Retrieval (MIR), which focuses on high-level modeling, analysis, and co-creative transformation and generation of music. The team also conducts research on the ethics of music research, whether concerning AI or the diversity of musical repertoires. Algomus belongs to the <a href="http://cristal.univ-lille.fr">CRIStAL</a> (Univ. Lille), with strong links with the <a href="https://home.mis.u-picardie.fr">MIS</a> (UPJV). 
+      </p>
+    </div>
+    
+    <!-- EAR -->
+    <div class="card">
+      <div class="card-image">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe_2BoRqmDIHsnDQ6Htwprrl8uZF-s8Yue2ztUPUm8t0-ZDA2A9ww5mcjr&s=10" style="object-position: 50% center;" alt="ear">
+          
+        <div class="photo-copyright">© EAR</div>
+        </div> 
+
+      <h3>EAR (MNHN)</h3>
+      <p> 
+       The Ecoacoustic Research (EAR) group, based at the MNHN within CESCO, focuses on audio analysis to study, monitor and understand biodiversity and ecosystem functioning. Combining ecoacoustics, ecology and artificial intelligence, the group analyses soundscapes and animal communities to assess biodiversity, track environmental changes and develop innovative tools for ecological monitoring and conservation.
+      </p>
+    </div>  
+
+    <!-- MINT -->
+    <div class="card">
+      <div class="card-image">
+          <img src="https://mint.univ-lille.fr/theme/images/logo.png" style="object-position: 55% center;" alt="mint">
+          
+        <div class="photo-copyright">© MINT</div>
+        </div> 
+
+      <h3>MINT (CRIStAL)</h3>
+      <p> 
+          The MINT team conducts research in Human-Computer Interaction, primarly on extended interactions in real-world situations. It explores how mixed reality, gesture recognition and multimodal interfaces can enrich interactions between people, objects and digital environments. Its research spans artistic performances, education, healthcare and data exploration, aiming to improve user experiences and interaction possibilities.
+      </p>
+    </div>  
+ 
+    <h2>Institutions</h2>
+  
+    <!-- CRIStAL -->
+    <div class="card">
+        <div class="card-image">
+            <img src="https://www.cristal.univ-lille.fr/images/vignettes-videos/presentation.jpg" style="object-position: 65% center;" alt="cristal">
+            
+          <div class="photo-copyright">© CRIStAL</div>
+          </div> 
+
+      <h3>CRIStAL</h3>
+      <p> 
+          CRIStAL (Research center in Computer Science, Signal and Automatic Control of Lille) is a laboratory (UMR 9189) of the National Center for Scientific Research, University Lille and Centrale Lille in partnership with the Inria center at Lille University.
+CRIStAL covers many digital science themes, from the most theoretical to the most applied — artificial intelligence; cybersecurity; digital health yet robotics.
+      </p>
+    </div>
+      
+      <!-- MNHN -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc2dSl8R7mXY1Eq25gNpuNVri9HWerDKx8J9nSO7ZjRbZCfFdp_W_XFJaB&s=10" style="object-position: 48% center;" alt="MNHN">
+            
+          <div class="photo-copyright">© MNHN</div>
+          </div> 
+  
+        <h3>Musém National d'Histoire Naturelle (MNHN)</h3>
+        <p> 
+            The MNHN is a French higher education, research and scientific outreach institution specializing in natural sciences and a member of the Sorbonne University Alliance. It conducts multidisciplinary research focusing on biodiversity, the evolution of life, ecosystems and human societies, thereby contributing to the advancement of scientific knowledge and a better understanding of major environmental challenges.
+        </p>
+      </div>    
+      
+      <!-- Liège Game Lab -->
+      <div class="card">
+        <div class="card-image">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRis1GWUYplz-d2Kpy8JUlTUn81aUssgo3q0AQzkvclcV8mgIDRwr9Iv8c&s=10" style="object-position: 50% center;" alt="LGL">
+            
+          <div class="photo-copyright">© Liège Game Lab</div>
+          </div> 
+  
+        <h3>Liège Game Lab</h3>
+        <p> 
+            The Liège Game Lab is an interdisciplinary research centre at Univ. Liège, dedicated to the study of video games as cultural objects and social practices. Since 2016, it brings together various disciplines within the humanities and explores topics such as video game history, game design, narrative, player practices, digital cultures and the links between video games and society. More broadly, the lab strengthens game studies as an academic field.
+        </p>
+      </div>     
+
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research" class="page">
+
+    <h1>Research 🔎</h1>
+
+    <div class="subtitle-page">
+        Research interests, projects and collaborations
+    </div>
+    <hr>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="#" style="object-position: 59% center;" alt="#">
+            
+          <div class="photo-copyright">© Copyright.</div>
+          </div>  
+  
+        <div class="date">Month 20XX</div>
+        <h3>Coming soon</h3>
+        <p> 
+            Coming soon...
+        </p>
+      </div>
+
+</section>
+
+<!-- PUBLICATIONS -->
+
+<section id="publications" class="page">
+
+    <h1>Publications 📚</h1>
+
+    <div class="subtitle-page">
+        Scientific articles and research outputs throught the STAGE project.
+        <br>
+    </div>
+    <hr>
+    
+      <div class="card">
+        <div class="card-image">
+            <img src="#" style="object-position: 59% center;" alt="#">
+            
+          <div class="photo-copyright">© Copyright.</div>
+          </div>  
+  
+        <div class="date">Month 20XX</div>
+        <h3>Coming soon</h3>
+        <p> 
+            Coming soon...
+        </p>
+      </div>
+
+</section>
+
+<!-- COMMUNICATIONS -->
+
+<section id="communications" class="page">
+
+    <h1>Communications 📢</h1>
+
+    <div class="subtitle-page">
+        Conferences, seminars and academic presentations accessible online
+    </div>
+    <hr>
+
+<div class="video-grid">
+
+      <!-- Video 1 -->
+      <div class="video-card">
+      <div class="video-container">
+          <iframe
+              src="https://www.youtube.com/embed/SmOOr4k_VKY"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Colloque Ecoacoustique/Electroacoustique"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+          </iframe>
+      </div>
+
+          <h3>[20XX] Coming soon - 🇫🇷/🇬🇧</h3>
+          <p>
+              Coming soon...
+          </p>
+      </div>
+      
+</div>
+</section>
+
+<!-- DEMO  -->
+
+<section id="demo" class="page">
+
+    <h1>Demo ▶️</h1>
+
+    <div class="subtitle-page">
+        Demonstrations.
+    </div>
+    <hr>
+
+    <h2> Coming soon... </h2>
+
+</div>
+    
+</section>
+
+<footer>
+    © 2027 Teytaut Yann · Academic Website
+    <br>
+    Built with HTML, CSS & JavaScript. STAGE logos were AI-generated. 
+</footer>
+
+
+</div>
+</main>
+
+
+<script>
+
+function showPage(pageId, button) {
+
+    // Hide all pages
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    // Show selected page
+
+    document.getElementById(pageId).classList.add('active');
+
+    // Update navigation
+
+    document.querySelectorAll('.navbar button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    // Return to top
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
